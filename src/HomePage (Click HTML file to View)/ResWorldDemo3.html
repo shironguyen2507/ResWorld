@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ResWorld - Pixel Art Gaming Hub</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="D:\Save My Document Files\Visual Studio Code Documents\ĐỒ ÁN CƠ SỞ CNTT K22\RESWORLD\src\Image\ResWorldLOGO.png"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <style>
+      /* Reset & basics */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family: "Press Start 2P", cursive;
+        background: url("https://i.redd.it/4d5x3a8zy70b1.gif") no-repeat center
+          center fixed;
+        background-size: cover;
+        color: #e0d7f5;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      a {
+        color: #c6b9f1;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      a:hover,
+      a:focus {
+        color: #d9ccff;
+        outline: none;
+      }
+
+      /* Pixel art squared box shadow style for raised effect */
+      .pixel-raised {
+        background-color: #2c1f56;
+        box-shadow: 4px 4px 0 #7c3aed, 8px 8px 0 #2c1f56;
+        border: 2px solid #7c3aed;
+        border-radius: 1px;
+      }
+
+      /* Header */
+      header {
+        position: sticky;
+        top: 0;
+        background-color: #2c1f56;
+        box-shadow: 4px 4px 0 #7c3aed;
+        border-bottom: 4px solid #7c3aed;
+        z-index: 1000;
+        user-select: none;
+      }
+      .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 12px 24px;
+        gap: 24px;
+      }
+      .logo-group {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo-icon {
+        width: 60px;
+        height: 60px;
+        image-rendering: pixelated;
+        border: 2px solid #7c3aed;
+        background: #fff;
+        box-shadow: 2px 2px 0 #5a37bb;
+        padding: 4px;
+      }
+      .logo-text {
+        font-size: 1.25rem;
+        color: #c6b9f1;
+        user-select: none;
+      }
+      .logo-text:hover {
+        color: #d9ccff;
+      }
+
+      nav.nav-menu {
+        display: flex;
+        gap: 32px;
+      }
+      nav.nav-menu a {
+        font-size: 0.625rem; /* approx 10px in pixel font */
+        color: #bfaaff;
+        padding: 6px 8px;
+        position: relative;
+        letter-spacing: 1px;
+        white-space: nowrap;
+      }
+      nav.nav-menu a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -8px;
+        width: 0%;
+        height: 4px;
+        background: #7c3aed;
+        transition: width 0.3s ease;
+      }
+      nav.nav-menu a:hover::after,
+      nav.nav-menu a:focus::after {
+        width: 100%;
+      }
+      nav.nav-menu a:focus {
+        outline: 2px solid #c9baff;
+        outline-offset: 2px;
+      }
+
+      /* Sections layout */
+      main {
+        flex-grow: 1;
+        max-width: 1200px;
+        margin: 48px auto 48px;
+        padding: 0 24px;
+      }
+
+      section {
+        margin-bottom: 96px;
+        padding: 16px 24px;
+        background-color: rgba(44, 31, 86, 0.9);
+        border: 3px solid #7c3aed;
+        border-radius: 2px;
+        box-shadow: 2px 2px 0 #5a37bb, 4px 4px 0 #3d278f;
+      }
+      section h2 {
+        font-size: 1.5rem;
+        margin-bottom: 24px;
+        color: #d3c9ff;
+        user-select: none;
+      }
+      section p {
+        font-size: 0.75rem;
+        line-height: 1.4;
+        color: #c9befc;
+      }
+      /* Scroll anchor offset for sticky header */
+      #game::before,
+      #scoreboard::before,
+      #about::before,
+      #signin::before {
+        content: "";
+        display: block;
+        height: 72px;
+        margin-top: -72px;
+        visibility: hidden;
+      }
+
+      /* Game section */
+      #game-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 24px;
+      }
+      .game-card {
+        background-color: #392c74;
+        border: 3px solid #7c3aed;
+        border-radius: 4px;
+        color: #e6dbff;
+        text-align: center;
+        padding: 28px 12px;
+        box-shadow: 2px 2px 0 #5a37bb;
+        cursor: pointer;
+        user-select: none;
+        transition: transform 0.2s ease;
+        font-size: 0.625rem;
+      }
+      .game-card:hover,
+      .game-card:focus {
+        background-color: #542fbb;
+        transform: translateY(-4px);
+        outline: none;
+        border-color: #a584ff;
+        box-shadow: 4px 4px 0 #a584ff, 0 0 12px rgba(123, 94, 255, 0.7);
+      }
+      .game-card:focus {
+        outline: 2px solid #d1c8ff;
+        outline-offset: 2px;
+      }
+
+      /* ScoreBoard section */
+      #scoreboard-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 16px;
+      }
+      .player-card {
+        background-color: #3a2c71;
+        border: 2px solid #7c3aed;
+        border-radius: 3px;
+        box-shadow: 2px 2px 0 #5a37bb;
+        padding: 16px;
+        font-size: 0.6rem;
+        text-align: center;
+        color: #d0c5ff;
+        user-select: none;
+        cursor: default;
+      }
+      .player-avatar {
+        width: 48px;
+        height: 48px;
+        border: 2px solid #7c3aed;
+        border-radius: 3px;
+        margin: 8px auto 8px;
+        image-rendering: pixelated;
+      }
+
+      /* About Section */
+      #about p {
+        max-width: 720px;
+      }
+
+      /* Sign in form */
+      #signin form {
+        max-width: 320px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      #signin label {
+        font-size: 0.625rem;
+        color: #b6aaff;
+        user-select: none;
+      }
+      #signin input[type="text"],
+      #signin input[type="password"] {
+        background-color: #241a4b;
+        border: 2px solid #6e4fd7;
+        border-radius: 2px;
+        padding: 10px 12px;
+        font-family: "Press Start 2P", cursive;
+        font-size: 0.625rem;
+        color: #cfc9ff;
+        outline-offset: 2px;
+        transition: border-color 0.3s ease;
+      }
+      #signin input[type="text"]:focus,
+      #signin input[type="password"]:focus {
+        border-color: #9c7eff;
+      }
+      #signin button {
+        background-color: #7c3aed;
+        border: none;
+        border-radius: 3px;
+        padding: 12px;
+        font-family: "Press Start 2P", cursive;
+        font-size: 0.75rem;
+        color: white;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        box-shadow: 2px 2px 0 #561788;
+      }
+      #signin button:hover,
+      #signin button:focus {
+        background-color: #a074ff;
+        outline: none;
+      }
+
+      /* Footer */
+      footer {
+        background-color: #2c1f56;
+        border-top: 4px solid #7c3aed;
+        box-shadow: -4px -4px 0 #7c3aed;
+        margin-top: auto;
+        user-select: none;
+      }
+      .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 12px 24px;
+        display: flex;
+        justify-content: center;
+        font-size: 0.625rem;
+        color: #b5aaff;
+        text-align: center;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .header-container {
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+        nav.nav-menu {
+          width: 100%;
+          justify-content: space-around;
+          gap: 8px;
+        }
+        main {
+          margin: 32px auto 48px;
+          padding: 0 12px;
+        }
+        #game-list {
+          grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        }
+        #scoreboard-list {
+          grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        }
+      }
+
+      /* Floating pixel shapes in hero */
+      .floating-pixel {
+        position: absolute;
+        background: #8a3ffc;
+        width: 24px;
+        height: 24px;
+        box-shadow: 2px 2px 0 #6a0dad;
+        clip-path: polygon(
+          25% 0%,
+          75% 0%,
+          75% 25%,
+          100% 25%,
+          100% 75%,
+          75% 75%,
+          75% 100%,
+          25% 100%,
+          25% 75%,
+          0% 75%,
+          0% 25%,
+          25% 25%
+        );
+        animation: floatAround 8s ease-in-out infinite alternate;
+        z-index: 2;
+      }
+
+      .floating-pixel.one {
+        top: 40px;
+        left: 15%;
+        animation-delay: 0s;
+      }
+      .floating-pixel.two {
+        top: 20px;
+        right: 15%;
+        animation-delay: 2s;
+      }
+      .floating-pixel.three {
+        top: 90px;
+        left: 40%;
+        animation-delay: 4s;
+      }
+
+      @keyframes floatAround {
+        0% {
+          transform: translateY(0) translateX(0);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-20px) translateX(10px);
+          opacity: 0.7;
+        }
+      }
+      .pixel-title {
+        font-family: "Press Start 2P", cursive, monospace;
+        font-size: 48px;
+        color: #fff;
+        background: #222;
+        display: inline-block;
+        padding: 20px 40px;
+        border: 4px solid #a259ff;
+        box-shadow: 0 0 20px #a259ff, 0 0 40px #a259ff;
+        letter-spacing: 4px;
+        text-shadow: 2px 2px 0 #a259ff, 4px 4px 0 #222;
+        animation: pixel-blink 1s steps(2, start) infinite;
+      }
+
+      @keyframes pixel-blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.7;
+        }
+      }
+      /*Phần tiêu đề 2*/
+      .pixel-desc {
+        font-family: "Press Start 2P", cursive, monospace;
+        font-size: 22px;
+        color: #fff;
+        background: transparent;
+        display: inline-block;
+        padding: 12px 28px;
+        letter-spacing: 2px;
+        position: relative;
+        min-height: 60px;
+        text-shadow: 0 0 8px #a259ff, 0 0 16px #a259ff, 2px 2px 0 #a259ff,
+          4px 4px 0 #222;
+      }
+
+      .pixel-cursor {
+        display: inline-block;
+        width: 18px;
+        height: 22px;
+        background: #fff;
+        margin-left: 2px;
+        vertical-align: bottom;
+        animation: blink-cursor 0.6s steps(1) infinite;
+      }
+
+      @keyframes blink-cursor {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.2;
+        }
+      }
+      #game,
+      #scoreboard,
+      #about,
+      #signin {
+        scroll-margin-top: 90px;
+      }
+
+      #scoreboard-table tbody tr:not(:last-child) td {
+        border-bottom: 2px solid #7c3aed;
+      }
+      #scoreboard-table td,
+      #scoreboard-table th {
+        border: none;
+      }
+
+      /* Logo phần About */
+      .about-flex {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+      }
+      .about-content {
+        flex: 1 1 0;
+      }
+      .about-logo-wrapper {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        height: 100%;
+        justify-content: flex-end;
+      }
+      .about-logo {
+        width: 130px;
+        height: 130px;
+        image-rendering: pixelated;
+        border: 2px solid #7c3aed;
+        background: #fff;
+        box-shadow: 2px 2px 0 #5a37bb;
+        padding: 4px;
+      }
+      /* Responsive: Stack on mobile */
+      @media (max-width: 600px) {
+        .about-flex {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 16px;
+        }
+        .about-logo-wrapper {
+          justify-content: flex-start;
+        }
+      }
+
+      /* CSS cho phần Setup Player Profile */
+      #setup form {
+        max-width: 340px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      #setup label {
+        font-size: 0.7rem;
+        color: #b6aaff;
+        margin-bottom: 4px;
+        user-select: none;
+      }
+
+      #setup input[type="text"] {
+        background-color: #241a4b;
+        border: 2px solid #6e4fd7;
+        border-radius: 2px;
+        padding: 10px 12px;
+        font-family: "Press Start 2P", cursive;
+        font-size: 0.7rem;
+        color: #cfc9ff;
+        outline-offset: 2px;
+        transition: border-color 0.3s;
+      }
+
+      #setup input[type="text"]:focus {
+        border-color: #9c7eff;
+      }
+
+      #setup select {
+        background-color: #241a4b;
+        border: 2px solid #6e4fd7;
+        border-radius: 2px;
+        padding: 8px 12px;
+        font-family: "Press Start 2P", cursive;
+        font-size: 0.7rem;
+        color: #cfc9ff;
+        outline-offset: 2px;
+        transition: border-color 0.3s;
+      }
+
+      #setup select:focus {
+        border-color: #9c7eff;
+      }
+
+      #setup #avatarPreview {
+        display: block;
+        margin: 0 auto;
+        width: 64px;
+        height: 64px;
+        border: 2px solid #7c3aed;
+        background: #fff;
+        image-rendering: pixelated;
+        box-shadow: 2px 2px 0 #5a37bb;
+      }
+
+      #setup button[type="submit"] {
+        background-color: #7c3aed;
+        border: none;
+        border-radius: 3px;
+        padding: 12px;
+        font-family: "Press Start 2P", cursive;
+        font-size: 0.75rem;
+        color: white;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        box-shadow: 2px 2px 0 #561788;
+        margin-top: 8px;
+      }
+
+      #setup button[type="submit"]:hover,
+      #setup button[type="submit"]:focus {
+        background-color: #a074ff;
+        outline: none;
+      }
+
+      /* CSS cho phần Sign Up */
+      #signup form {
+        max-width: 340px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      #signup label {
+        font-size: 0.7rem;
+        color: #b6aaff;
+        margin-bottom: 4px;
+        user-select: none;
+      }
+
+      #signup input[type="text"],
+      #signup input[type="password"] {
+        background-color: #241a4b;
+        border: 2px solid #6e4fd7;
+        border-radius: 2px;
+        padding: 10px 12px;
+        font-family: "Press Start 2P", cursive;
+        font-size: 0.7rem;
+        color: #cfc9ff;
+        outline-offset: 2px;
+        transition: border-color 0.3s;
+      }
+
+      #signup input[type="text"]:focus,
+      #signup input[type="password"]:focus {
+        border-color: #9c7eff;
+      }
+
+      #signup select {
+        background-color: #241a4b;
+        border: 2px solid #6e4fd7;
+        border-radius: 2px;
+        padding: 8px 12px;
+        font-family: "Press Start 2P", cursive;
+        font-size: 0.7rem;
+        color: #cfc9ff;
+        outline-offset: 2px;
+        transition: border-color 0.3s;
+      }
+
+      #signup select:focus {
+        border-color: #9c7eff;
+      }
+
+      #signup #avatarPreview {
+        display: block;
+        margin: 0 auto;
+        width: 64px;
+        height: 64px;
+        border: 2px solid #7c3aed;
+        background: #fff;
+        image-rendering: pixelated;
+        box-shadow: 2px 2px 0 #5a37bb;
+      }
+
+      #signup button[type="submit"] {
+        background-color: #7c3aed;
+        border: none;
+        border-radius: 3px;
+        padding: 12px;
+        font-family: "Press Start 2P", cursive;
+        font-size: 0.75rem;
+        color: white;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        box-shadow: 2px 2px 0 #561788;
+        margin-top: 8px;
+      }
+
+      #signup button[type="submit"]:hover,
+      #signup button[type="submit"]:focus {
+        background-color: #a074ff;
+        outline: none;
+      }
+
+      #signUpMessage {
+        text-align: center;
+        color: #9cf;
+        min-height: 18px;
+      }
+
+      /* CSS cho nút "Back to Sign In" trong phần Sign Up */
+      #signup button[type="button"] {
+        background-color: #392c74;
+        border: none;
+        border-radius: 3px;
+        padding: 10px 0;
+        font-family: "Press Start 2P", cursive;
+        font-size: 0.7rem;
+        color: #c6b9f1;
+        cursor: pointer;
+        margin-top: 8px;
+        transition: background-color 0.3s, color 0.3s;
+        box-shadow: 2px 2px 0 #5a37bb;
+      }
+
+      #signup button[type="button"]:hover,
+      #signup button[type="button"]:focus {
+        background-color: #7c3aed;
+        color: #fff;
+        outline: none;
+      }
+
+      /* CSS cho input Email trong Sign In và Sign Up */
+      #signin input[type="email"],
+      #signup input[type="email"] {
+        background-color: #241a4b;
+        border: 2px solid #6e4fd7;
+        border-radius: 2px;
+        padding: 10px 12px;
+        font-family: "Press Start 2P", cursive;
+        font-size: 0.7rem;
+        color: #cfc9ff;
+        outline-offset: 2px;
+        transition: border-color 0.3s;
+      }
+
+      #signin input[type="email"]:focus,
+      #signup input[type="email"]:focus {
+        border-color: #9c7eff;
+      }
+
+      /* Nút Sign Out */
+      #setup .signout-btn {
+        background-color: #392c74;
+        border: none;
+        border-radius: 3px;
+        padding: 12px;
+        font-family: "Press Start 2P", cursive;
+        font-size: 0.75rem;
+        color: #c6b9f1;
+        cursor: pointer;
+        margin-top: 8px;
+        transition: background-color 0.3s, color 0.3s;
+        box-shadow: 2px 2px 0 #5a37bb;
+        outline: none;
+      }
+      #setup .signout-btn:hover,
+      #setup .signout-btn:focus {
+        background-color: #7c3aed;
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <header
+      class="pixel-raised"
+      role="banner"
+      aria-label="ResWorld Site Header"
+    >
+      <div class="header-container">
+        <a
+          href="#home"
+          class="logo-group"
+          aria-label="ResWorld Home"
+          onclick="scrollToSection('home')"
+        >
+          <img
+            class="logo-icon"
+            src="D:\Save My Document Files\Visual Studio Code Documents\ĐỒ ÁN CƠ SỞ CNTT K22\RESWORLD\src\Image\ResWorldLOGO.png"
+            alt="ResWorld logo pixel art"
+          />
+          <span class="logo-text">ResWorld</span>
+        </a>
+        <nav class="nav-menu" role="navigation" aria-label="Primary Navigation">
+          <a href="#game" onclick="scrollToSection('game')" tabindex="0"
+            >Games</a
+          >
+          <a
+            href="#scoreboard"
+            onclick="scrollToSection('scoreboard')"
+            tabindex="0"
+            >ScoreBoard</a
+          >
+          <a href="#about" onclick="scrollToSection('about')" tabindex="0"
+            >About</a
+          >
+          <a
+            id="navSignIn"
+            href="#signin"
+            onclick="scrollToSection('signin')"
+            tabindex="0"
+            >Sign In</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="home" tabindex="-1">
+      <section
+        aria-label="Introduction"
+        style="
+          text-align: center;
+          margin-bottom: 80px;
+          position: relative;
+          background: none;
+          border: none;
+          box-shadow: none;
+        "
+      >
+        <h1 class="pixel-title">Welcome to ResWorld</h1>
+        <p class="pixel-desc" id="typewriter">Pixel art 2D gaming hub</p>
+        <!-- Floating pixel shapes -->
+        <div class="floating-pixel one" aria-hidden="true"></div>
+        <div class="floating-pixel two" aria-hidden="true"></div>
+        <div class="floating-pixel three" aria-hidden="true"></div>
+      </section>
+
+      <section
+        id="game"
+        tabindex="-1"
+        aria-label="Available Games"
+        class="pixel-raised"
+      >
+        <h2>Games</h2>
+        <div id="game-list" role="list" aria-label="List of Games">
+          <a
+            href="D:\Save My Document Files\Visual Studio Code Documents\ĐỒ ÁN CƠ SỞ CNTT K22\RESWORLD\src\Game (Click HTML file to View)\Tetris (Click HTML file to View)\tetris.html"
+            class="game-card"
+            role="listitem"
+            tabindex="0"
+            aria-label="Play Tetris game"
+            >Tetris</a
+          >
+          <a
+            href="pacman.html"
+            class="game-card"
+            role="listitem"
+            tabindex="0"
+            aria-label="Play PacMan game"
+            >PacMan</a
+          >
+          <a
+            href="trex-runner.html"
+            class="game-card"
+            role="listitem"
+            tabindex="0"
+            aria-label="Play T-Rex Runner game"
+            >T-Rex Runner</a
+          >
+          <a
+            href="snake.html"
+            class="game-card"
+            role="listitem"
+            tabindex="0"
+            aria-label="Play Snake game"
+            >Snake</a
+          >
+          <a
+            href="pong.html"
+            class="game-card"
+            role="listitem"
+            tabindex="0"
+            aria-label="Play Pong game"
+            >Pong</a
+          >
+        </div>
+      </section>
+
+      <section
+        id="scoreboard"
+        tabindex="-1"
+        aria-label="ScoreBoard Players"
+        class="pixel-raised"
+      >
+        <h2>ScoreBoard</h2>
+        <div style="overflow-x: auto">
+          <table
+            id="scoreboard-table"
+            style="
+              width: 100%;
+              border-collapse: separate;
+              border-spacing: 0;
+              font-size: 0.7rem;
+              background: rgba(44, 31, 86, 0.97);
+              border-radius: 4px;
+              box-shadow: 2px 2px 0 #5a37bb;
+            "
+          >
+            <thead>
+              <tr style="background: #3a2c71; color: #d3c9ff">
+                <th style="padding: 12px 8px; border-bottom: 2px solid #7c3aed">
+                  Rank
+                </th>
+                <th style="padding: 12px 8px; border-bottom: 2px solid #7c3aed">
+                  Avatar
+                </th>
+                <th style="padding: 12px 8px; border-bottom: 2px solid #7c3aed">
+                  Player
+                </th>
+                <th style="padding: 12px 8px; border-bottom: 2px solid #7c3aed">
+                  Score
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td
+                  style="text-align: center; font-weight: bold; color: #ffd700"
+                >
+                  1
+                </td>
+                <td style="text-align: center">
+                  <img
+                    class="player-avatar"
+                    src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/984cd93e-f582-491d-844b-8aa77a612431.png"
+                    alt="Pixel avatar for player1"
+                  />
+                </td>
+                <td style="text-align: center">player1</td>
+                <td style="text-align: center">2300</td>
+              </tr>
+              <tr>
+                <td
+                  style="text-align: center; font-weight: bold; color: #c0c0c0"
+                >
+                  2
+                </td>
+                <td style="text-align: center">
+                  <img
+                    class="player-avatar"
+                    src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/74a68b2d-4a38-40f4-8894-84a88aee01ab.png"
+                    alt="Pixel avatar for 8bitKnight"
+                  />
+                </td>
+                <td style="text-align: center">8bitKnight</td>
+                <td style="text-align: center">2100</td>
+              </tr>
+              <tr>
+                <td
+                  style="text-align: center; font-weight: bold; color: #cd7f32"
+                >
+                  3
+                </td>
+                <td style="text-align: center">
+                  <img
+                    class="player-avatar"
+                    src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/db03ac3e-63ed-4d95-8cca-519b3a96a35e.png"
+                    alt="Pixel avatar for retroRex"
+                  />
+                </td>
+                <td style="text-align: center">retroRex</td>
+                <td style="text-align: center">1950</td>
+              </tr>
+              <tr>
+                <td style="text-align: center">4</td>
+                <td style="text-align: center">
+                  <img
+                    class="player-avatar"
+                    src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4943fe1c-bcc1-46da-97cd-d5ef28db086b.png"
+                    alt="Pixel avatar for gamerX"
+                  />
+                </td>
+                <td style="text-align: center">gamerX</td>
+                <td style="text-align: center">1800</td>
+              </tr>
+              <tr>
+                <td style="text-align: center">5</td>
+                <td style="text-align: center">
+                  <img
+                    class="player-avatar"
+                    src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b48f313a-7e37-41b1-be48-dd0c50b1d320.png"
+                    alt="Pixel avatar for pixelQueen"
+                  />
+                </td>
+                <td style="text-align: center">pixelQueen</td>
+                <td style="text-align: center">1550</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section
+        id="about"
+        tabindex="-1"
+        aria-label="About ResWorld"
+        class="pixel-raised"
+      >
+        <h2>About ResWorld</h2>
+        <div class="about-flex">
+          <div class="about-content">
+            <p>
+              ResWorld is a pixel art inspired 2D game platform where classic
+              favorites like Tetris, PacMan, and T-Rex Runner come alive for a
+              new generation of players. Our community is friendly and
+              passionate about retro-style gaming. Join us to play, compete, and
+              share your love for pixel-perfect fun!
+            </p>
+          </div>
+          <div class="about-logo-wrapper">
+            <img
+              src="D:\Save My Document Files\Visual Studio Code Documents\ĐỒ ÁN CƠ SỞ CNTT K22\RESWORLD\src\Image\ResWorldLOGO.png"
+              alt="ResWorld Logo"
+              class="about-logo"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- ...existing code... -->
+      <section
+        id="signin"
+        tabindex="-1"
+        aria-label="Sign In to your Account"
+        class="pixel-raised"
+      >
+        <h2>Sign In</h2>
+        <form id="signInForm" aria-describedby="signin-desc">
+          <p
+            id="signin-desc"
+            style="font-size: 10px; margin-bottom: 8px; color: #b2aeff"
+          >
+            Sign in to access your account and track your scores.
+          </p>
+          <label for="email">Email:</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="username"
+            required
+            aria-required="true"
+            aria-describedby="userError"
+          />
+          <span
+            id="userError"
+            style="color: #cc6677; font-size: 0.5rem; display: none"
+            >Please enter your email</span
+          >
+
+          <label for="password">Password:</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            autocomplete="current-password"
+            required
+            aria-required="true"
+            aria-describedby="passError"
+          />
+          <span
+            id="passError"
+            style="color: #cc6677; font-size: 0.5rem; display: none"
+            >Please enter your password</span
+          >
+
+          <button type="submit">Sign In</button>
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              font-size: 0.5rem;
+              color: #c6b9f1;
+            "
+          >
+            <label><input type="checkbox" id="rememberMe" /> Remember me</label>
+            <a href="#" onclick="alert('Feature coming soon!')"
+              >Forgot password?</a
+            >
+          </div>
+          <button type="button" onclick="showSignUp()">Sign Up</button>
+        </form>
+        <div
+          id="signInMessage"
+          role="alert"
+          style="margin-top: 12px; font-size: 0.6rem; color: #9cf"
+        ></div>
+      </section>
+
+      <section
+        id="signup"
+        tabindex="-1"
+        aria-label="Sign Up"
+        class="pixel-raised"
+        style="display: none"
+      >
+        <h2>Sign Up</h2>
+        <form id="signUpForm">
+          <label for="signUpEmail">Email:</label>
+          <input type="email" id="signUpEmail" required />
+
+          <label for="signupPassword">Password:</label>
+          <input type="password" id="signupPassword" required />
+
+          <label for="playerName">Player name:</label>
+          <input type="text" id="playerName" required />
+
+          <label for="avatar">Choose Avatar:</label>
+          <select id="avatar">
+            <option
+              value="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/984cd93e-f582-491d-844b-8aa77a612431.png"
+            >
+              🧙 Avatar 1
+            </option>
+            <option
+              value="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/74a68b2d-4a38-40f4-8894-84a88aee01ab.png"
+            >
+              🛡️ Avatar 2
+            </option>
+            <option
+              value="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/db03ac3e-63ed-4d95-8cca-519b3a96a35e.png"
+            >
+              🦖 Avatar 3
+            </option>
+            <option
+              value="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4943fe1c-bcc1-46da-97cd-d5ef28db086b.png"
+            >
+              🎮 Avatar 4
+            </option>
+            <option
+              value="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b48f313a-7e37-41b1-be48-dd0c50b1d320.png"
+            >
+              👑 Avatar 5
+            </option>
+          </select>
+
+          <div style="margin: 12px 0">
+            <img
+              id="avatarPreview"
+              src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/984cd93e-f582-491d-844b-8aa77a612431.png"
+              alt="Avatar Preview"
+              style="
+                width: 64px;
+                height: 64px;
+                border: 2px solid #7c3aed;
+                image-rendering: pixelated;
+              "
+            />
+          </div>
+
+          <button type="submit">Sign Up</button>
+          <button type="button" onclick="showSignIn()" style="margin-top: 8px">
+            Back to Sign In
+          </button>
+        </form>
+        <div
+          id="signUpMessage"
+          style="font-size: 0.6rem; margin-top: 12px"
+        ></div>
+      </section>
+      <!-- Setup Player Profile -->
+      <section
+        id="setup"
+        tabindex="-1"
+        aria-label="Setup Player Profile"
+        class="pixel-raised"
+        style="display: none"
+      >
+        <h2>Setup Player Profile</h2>
+        <form id="setupForm">
+          <label for="displayName">Player name:</label>
+          <input type="text" id="displayName" required />
+
+          <label for="setupAvatar">Choose Avatar:</label>
+          <select id="setupAvatar">
+            <option
+              value="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/984cd93e-f582-491d-844b-8aa77a612431.png"
+            >
+              🧙 Avatar 1
+            </option>
+            <option
+              value="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/74a68b2d-4a38-40f4-8894-84a88aee01ab.png"
+            >
+              🛡️ Avatar 2
+            </option>
+            <option
+              value="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/db03ac3e-63ed-4d95-8cca-519b3a96a35e.png"
+            >
+              🦖 Avatar 3
+            </option>
+            <option
+              value="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4943fe1c-bcc1-46da-97cd-d5ef28db086b.png"
+            >
+              🎮 Avatar 4
+            </option>
+            <option
+              value="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b48f313a-7e37-41b1-be48-dd0c50b1d320.png"
+            >
+              👑 Avatar 5
+            </option>
+          </select>
+          <div style="margin: 12px 0">
+            <img
+              id="setupAvatarPreview"
+              src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/984cd93e-f582-491d-844b-8aa77a612431.png"
+              alt="Avatar Preview"
+              style="
+                width: 64px;
+                height: 64px;
+                border: 2px solid #7c3aed;
+                image-rendering: pixelated;
+              "
+            />
+          </div>
+          <button type="submit">OK</button>
+        </form>
+        <div
+          id="setupMessage"
+          style="font-size: 0.6rem; margin-top: 12px"
+        ></div>
+      </section>
+    </main>
+
+    <footer class="pixel-raised" role="contentinfo">
+      <div class="footer-container">
+        &copy; 2025 ResWorld - Pixel Art Gaming Hub | All rights reserved
+      </div>
+    </footer>
+
+    <script>
+      // Smooth scroll when clicking nav links
+      function scrollToSection(id) {
+        const section = document.getElementById(id);
+        if (section) {
+          section.focus();
+          section.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      // Sign In form validation and feedback
+      const signInForm = document.getElementById("signInForm");
+      const emailInput = document.getElementById("email");
+      const passwordInput = document.getElementById("password");
+      const userError = document.getElementById("userError");
+      const passError = document.getElementById("passError");
+      const signInMessage = document.getElementById("signInMessage");
+
+      signInForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const email = emailInput.value.trim();
+        const password = passwordInput.value.trim();
+        signInMessage.textContent = "";
+
+        if (!email || !password) {
+          userError.style.display = !email ? "block" : "none";
+          passError.style.display = !password ? "block" : "none";
+          return;
+        }
+
+        const formData = new URLSearchParams();
+        formData.append("email", email);
+        formData.append("password", password);
+
+        fetch("signin.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: formData,
+        })
+          .then((res) => res.text())
+          .then((msg) => {
+            if (msg.includes("Successful")) {
+              signInMessage.textContent = msg;
+              localStorage.setItem("playerEmail", email);
+              signInForm.reset();
+              setTimeout(() => {
+                // bạn có thể chuyển đến trang game ở đây
+                alert("Login thành công!");
+              }, 1000);
+            } else {
+              signInMessage.textContent = msg;
+            }
+          });
+      });
+
+      // Chuyển đổi giữa Sign In và Sign Up
+      function showSignUp() {
+        document.getElementById("signin").style.display = "none";
+        document.getElementById("signup").style.display = "block";
+        document
+          .getElementById("signup")
+          .scrollIntoView({ behavior: "smooth" });
+      }
+      function showSignIn() {
+        document.getElementById("signup").style.display = "none";
+        document.getElementById("signin").style.display = "block";
+        document
+          .getElementById("signin")
+          .scrollIntoView({ behavior: "smooth" });
+      }
+
+      // Avatar preview cho Sign Up
+      document.getElementById("avatar").addEventListener("change", function () {
+        const preview = document.getElementById("avatarPreview");
+        preview.src = this.value;
+      });
+
+      // Xử lý submit Sign Up
+      document
+        .getElementById("signUpForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const email = document.getElementById("signUpEmail").value.trim();
+          const password = document
+            .getElementById("signupPassword")
+            .value.trim();
+          const playerName = document.getElementById("playerName").value.trim();
+          const avatar = document.getElementById("avatar").value;
+          const signUpMessage = document.getElementById("signUpMessage");
+
+          if (!email || !password || !playerName || !avatar) {
+            signUpMessage.textContent = "Please fill all fields!";
+            return;
+          }
+
+          const formData = new URLSearchParams();
+          formData.append("email", email);
+          formData.append("password", password);
+          formData.append("player_name", playerName);
+          formData.append("avatar_url", avatar);
+
+          fetch("signup.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: formData,
+          })
+            .then((res) => res.text())
+            .then((msg) => {
+              signUpMessage.textContent = msg;
+              if (msg.includes("Successful")) {
+                localStorage.setItem("playerName", playerName);
+                document.getElementById("signUpForm").reset();
+                document.getElementById("avatarPreview").src = avatar;
+              }
+            });
+        });
+
+      function showSetup() {
+        document.getElementById("signin").style.display = "none";
+        document.getElementById("setup").style.display = "block";
+        document.getElementById("setup").scrollIntoView({ behavior: "smooth" });
+      }
+
+      // Cập nhật ảnh avatar theo lựa chọn
+      document.getElementById("avatar").addEventListener("change", function () {
+        const preview = document.getElementById("avatarPreview");
+        preview.src = this.value;
+      });
+
+      // Xử lý lưu thông tin
+      document
+        .getElementById("setupForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const name = document.getElementById("displayName").value;
+          const avatar = document.getElementById("avatar").value;
+          document.getElementById(
+            "setupMessage"
+          ).textContent = `Welcome, ${name}! Avatar selected.`;
+        });
+
+      // script tiêu đề 2//
+      document.addEventListener("DOMContentLoaded", function () {
+        const text = "Pixel art 2D gaming hub.";
+        const typewriter = document.getElementById("typewriter");
+        let i = 0;
+
+        function type() {
+          if (i <= text.length) {
+            typewriter.innerHTML =
+              text.substring(0, i) + '<span class="pixel-cursor"></span>';
+            i++;
+            setTimeout(type, 35);
+          } else {
+            typewriter.innerHTML = text + '<span class="pixel-cursor"></span>';
+          }
+        }
+
+        type();
+      });
+
+      // Tải bảng xếp hạng từ get_scores.php
+      document.addEventListener("DOMContentLoaded", function () {
+        fetch("get_scores.php")
+          .then((res) => res.json())
+          .then((data) => {
+            const tbody = document.querySelector("#scoreboard-table tbody");
+            tbody.innerHTML = ""; // Xóa dữ liệu cũ
+            data.forEach((player, idx) => {
+              const tr = document.createElement("tr");
+              tr.innerHTML = `
+          <td style="text-align: center; font-weight: bold; color: ${
+            idx === 0
+              ? "#ffd700"
+              : idx === 1
+              ? "#c0c0c0"
+              : idx === 2
+              ? "#cd7f32"
+              : "#fff"
+          }">${idx + 1}</td>
+          <td style="text-align: center">
+            <img class="player-avatar" src="${
+              player.avatar_url
+            }" alt="Pixel avatar for ${player.player_name}" />
+          </td>
+          <td style="text-align: center">${player.player_name}</td>
+          <td style="text-align: center">${player.max_score}</td>
+        `;
+              tbody.appendChild(tr);
+            });
+          })
+          .catch((err) => {
+            console.error("Không thể tải bảng xếp hạng:", err);
+          });
+      });
+
+      // Helper: Hiện avatar trên nav
+      function updateNavAvatar(avatarUrl, playerName) {
+        const navSignIn = document.getElementById("navSignIn");
+        navSignIn.innerHTML = `<img src="${avatarUrl}" alt="Avatar" style="width:40px;height:40px;border-radius:4px;vertical-align:middle;border:2px solid #7c3aed;image-rendering:pixelated;">`;
+        navSignIn.title = playerName || "Player";
+        navSignIn.onclick = function () {
+          showSetup();
+          return false;
+        };
+      }
+
+      // Hiện phần Setup sau khi đăng nhập/xác thực thành công
+      function showSetup(playerName = "", avatarUrl = "") {
+        document.getElementById("signin").style.display = "none";
+        document.getElementById("signup").style.display = "none";
+        document.getElementById("setup").style.display = "block";
+        document.getElementById("setup").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("displayName").value =
+          playerName || localStorage.getItem("playerName") || "";
+        document.getElementById("setupAvatar").value =
+          avatarUrl ||
+          localStorage.getItem("avatarUrl") ||
+          document.getElementById("setupAvatar").value;
+        document.getElementById("setupAvatarPreview").src =
+          document.getElementById("setupAvatar").value;
+      }
+
+      // Avatar preview cho Setup
+      document
+        .getElementById("setupAvatar")
+        .addEventListener("change", function () {
+          document.getElementById("setupAvatarPreview").src = this.value;
+        });
+
+      // Xử lý submit Setup (KHÔNG ẩn phần Setup)
+      document
+        .getElementById("setupForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const name = document.getElementById("displayName").value.trim();
+          const avatar = document.getElementById("setupAvatar").value;
+          if (!name || !avatar) {
+            document.getElementById("setupMessage").textContent =
+              "Please fill all fields!";
+            return;
+          }
+          localStorage.setItem("playerName", name);
+          localStorage.setItem("avatarUrl", avatar);
+          updateNavAvatar(avatar, name);
+          document.getElementById(
+            "setupMessage"
+          ).textContent = `Welcome, ${name}! Avatar selected.`;
+          // KHÔNG ẩn phần Setup
+        });
+
+      // Khi Sign Up thành công, chuyển sang Setup
+      document
+        .getElementById("signUpForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const email = document.getElementById("signUpEmail").value.trim();
+          const password = document
+            .getElementById("signupPassword")
+            .value.trim();
+          const playerName = document.getElementById("playerName").value.trim();
+          const avatar = document.getElementById("avatar").value;
+          const signUpMessage = document.getElementById("signUpMessage");
+          if (!email || !password || !playerName || !avatar) {
+            signUpMessage.textContent = "Please fill all fields!";
+            return;
+          }
+          const formData = new URLSearchParams();
+          formData.append("email", email);
+          formData.append("password", password);
+          formData.append("player_name", playerName);
+          formData.append("avatar_url", avatar);
+
+          fetch("signup.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: formData,
+          })
+            .then((res) => res.text())
+            .then((msg) => {
+              signUpMessage.textContent = msg;
+              if (msg.includes("Successful")) {
+                localStorage.setItem("playerEmail", email);
+                localStorage.setItem("playerName", playerName);
+                localStorage.setItem("avatarUrl", avatar);
+                setTimeout(() => {
+                  showSetup(playerName, avatar);
+                  updateNavAvatar(avatar, playerName);
+                }, 800);
+              }
+            });
+        });
+
+      // Khi Sign In thành công, chuyển sang Setup
+      signInForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = emailInput.value.trim();
+        const password = passwordInput.value.trim();
+        signInMessage.textContent = "";
+        if (!email || !password) {
+          userError.style.display = !email ? "block" : "none";
+          passError.style.display = !password ? "block" : "none";
+          return;
+        }
+        const formData = new URLSearchParams();
+        formData.append("email", email);
+        formData.append("password", password);
+
+        fetch("signin.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: formData,
+        })
+          .then((res) => res.text())
+          .then((msg) => {
+            if (msg.includes("Successful")) {
+              signInMessage.textContent = msg;
+              localStorage.setItem("playerEmail", email);
+              setTimeout(() => {
+                showSetup(
+                  localStorage.getItem("playerName") || "",
+                  localStorage.getItem("avatarUrl") || ""
+                );
+                updateNavAvatar(
+                  localStorage.getItem("avatarUrl") || "",
+                  localStorage.getItem("playerName") || ""
+                );
+              }, 800);
+            } else {
+              signInMessage.textContent = msg;
+            }
+          });
+      });
+
+      // Khi load lại trang, nếu đã có thông tin thì cập nhật avatar nav và giữ giao diện Setup
+      window.addEventListener("DOMContentLoaded", function () {
+        const avatar = localStorage.getItem("avatarUrl");
+        const name = localStorage.getItem("playerName");
+        if (avatar && name) {
+          updateNavAvatar(avatar, name);
+          showSetup(name, avatar);
+        } else {
+          // Nếu chưa đăng nhập, chỉ hiện Sign In
+          document.getElementById("signin").style.display = "block";
+          document.getElementById("signup").style.display = "none";
+          document.getElementById("setup").style.display = "none";
+        }
+      });
+
+      // Thêm nút Sign Out vào phần Setup (chỉ thêm 1 lần)
+      (function addSignOutButton() {
+        const setupForm = document.getElementById("setupForm");
+        if (!document.getElementById("signOutBtn")) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.id = "signOutBtn";
+          btn.textContent = "Sign Out";
+          btn.className = "signout-btn";
+          btn.onclick = function () {
+            // Xóa localStorage và reload giao diện về trạng thái chưa đăng nhập
+            localStorage.removeItem("playerEmail");
+            localStorage.removeItem("playerName");
+            localStorage.removeItem("avatarUrl");
+            document.getElementById("setup").style.display = "none";
+            document.getElementById("signin").style.display = "block";
+            document.getElementById("signup").style.display = "none";
+            // Đặt lại nav về Sign In
+            const navSignIn = document.getElementById("navSignIn");
+            navSignIn.innerHTML = "Sign In";
+            navSignIn.title = "";
+            navSignIn.onclick = function () {
+              showSignIn();
+              return false;
+            };
+          };
+          setupForm.appendChild(btn);
+        }
+      })();
+    </script>
+  </body>
+</html>

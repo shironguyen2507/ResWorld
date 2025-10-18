@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ResWorld | TETRIS</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="D:\Save My Document Files\Visual Studio Code Documents\ĐỒ ÁN CƠ SỞ CNTT K22\RESWORLD\src\Image\ResWorldLOGO.png"
+    />
+    <link rel="stylesheet" href="tetris.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background: url("https://i.redd.it/4d5x3a8zy70b1.gif") no-repeat center
+          center fixed;
+        background-size: cover;
+        color: #e0d7f5;
+        min-height: 100vh;
+        margin: 0;
+        font-family: "Press Start 2P", cursive;
+        display: flex;
+        flex-direction: column;
+      }
+      .pixel-raised {
+        background-color: #2c1f56;
+        box-shadow: 4px 4px 0 #7c3aed, 8px 8px 0 #2c1f56;
+        border: 2px solid #7c3aed;
+        border-radius: 1px;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        background-color: #2c1f56;
+        box-shadow: 4px 4px 0 #7c3aed;
+        border-bottom: 4px solid #7c3aed;
+        z-index: 1000;
+        user-select: none;
+      }
+      .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 12px 24px;
+        gap: 24px;
+      }
+      .logo-group {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+      }
+      .logo-icon {
+        width: 60px;
+        height: 60px;
+        image-rendering: pixelated;
+        border: 2px solid #7c3aed;
+        background: #fff;
+        box-shadow: 2px 2px 0 #5a37bb;
+        padding: 4px;
+      }
+      .logo-text {
+        font-size: 1.25rem;
+        color: #c6b9f1;
+        user-select: none;
+      }
+      .logo-text:hover {
+        color: #d9ccff;
+      }
+      nav.nav-menu {
+        display: flex;
+        gap: 32px;
+      }
+      nav.nav-menu a {
+        font-size: 0.625rem;
+        color: #bfaaff;
+        padding: 6px 8px;
+        position: relative;
+        letter-spacing: 1px;
+        white-space: nowrap;
+        text-decoration: none;
+      }
+      nav.nav-menu a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -8px;
+        width: 0%;
+        height: 4px;
+        background: #7c3aed;
+        transition: width 0.3s ease;
+      }
+      nav.nav-menu a:hover::after,
+      nav.nav-menu a:focus::after {
+        width: 100%;
+      }
+      nav.nav-menu a:focus {
+        outline: 2px solid #c9baff;
+        outline-offset: 2px;
+      }
+      main {
+        flex-grow: 1;
+        max-width: 1200px;
+        margin: 48px auto 48px;
+        padding: 0 24px;
+        width: 100%;
+      }
+      .tetris-section {
+        margin-bottom: 96px;
+        padding: 16px 24px;
+        background-color: rgba(44, 31, 86, 0.92);
+        border: 3px solid #7c3aed;
+        border-radius: 2px;
+        box-shadow: 2px 2px 0 #5a37bb, 4px 4px 0 #3d278f;
+        text-align: center;
+      }
+      .tetris-section h1 {
+        font-size: 2.2rem;
+        color: #fff;
+        font-weight: bold;
+        text-shadow: 0 2px 12px #7c3aed, 0 0 32px #8a3ffc;
+        margin-bottom: 18px;
+        letter-spacing: 2px;
+        user-select: none;
+        line-height: 1.2;
+      }
+      .tetris-section p {
+        font-size: 1rem;
+        font-weight: bold;
+        color: #ffe7ff;
+        background: linear-gradient(90deg, #7c3aed 10%, #8a3ffc 90%);
+        padding: 12px 18px;
+        border-radius: 12px;
+        box-shadow: 0 2px 16px #7c3aed55;
+        display: inline-block;
+        margin: 0 auto 32px;
+        max-width: 600px;
+        text-shadow: 0 1px 8px #5a37bb;
+        letter-spacing: 1px;
+      }
+      /* Floating pixel shapes in hero */
+      .floating-pixel {
+        position: absolute;
+        background: #8a3ffc;
+        width: 24px;
+        height: 24px;
+        box-shadow: 2px 2px 0 #6a0dad;
+        clip-path: polygon(
+          25% 0%,
+          75% 0%,
+          75% 25%,
+          100% 25%,
+          100% 75%,
+          75% 75%,
+          75% 100%,
+          25% 100%,
+          25% 75%,
+          0% 75%,
+          0% 25%,
+          25% 25%
+        );
+        animation: floatAround 8s ease-in-out infinite alternate;
+        z-index: 2;
+      }
+      .floating-pixel.one {
+        top: 40px;
+        left: 15%;
+        animation-delay: 0s;
+      }
+      .floating-pixel.two {
+        top: 20px;
+        right: 15%;
+        animation-delay: 2s;
+      }
+      .floating-pixel.three {
+        top: 90px;
+        left: 40%;
+        animation-delay: 4s;
+      }
+      @keyframes floatAround {
+        0% {
+          transform: translateY(0) translateX(0);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-20px) translateX(10px);
+          opacity: 0.7;
+        }
+      }
+      footer {
+        background-color: #2c1f56;
+        border-top: 4px solid #7c3aed;
+        box-shadow: -4px -4px 0 #7c3aed;
+        margin-top: auto;
+        user-select: none;
+      }
+      .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 12px 24px;
+        display: flex;
+        justify-content: center;
+        font-size: 0.625rem;
+        color: #b5aaff;
+        text-align: center;
+      }
+      @media (max-width: 900px) {
+        main {
+          margin: 24px auto 24px;
+          padding: 0 8px;
+        }
+        .tetris-section {
+          padding: 8px 2px;
+        }
+      }
+      /* Game section */
+      #game {
+        max-width: 700px;
+        margin: 0 auto 48px auto;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-bottom: 50px;
+      }
+      #game h2 {
+        margin-bottom: 24px;
+        text-align: center;
+      }
+      #game-list {
+        justify-items: center;
+        width: 100%;
+        margin-top: 16px;
+      }
+      .game-card {
+        background-color: #392c74;
+        border: 3px solid #7c3aed;
+        border-radius: 4px;
+        color: #e6dbff;
+        text-align: center;
+        padding: 28px 12px;
+        box-shadow: 2px 2px 0 #5a37bb;
+        cursor: pointer;
+        user-select: none;
+        transition: transform 0.2s ease;
+        font-size: 0.625rem;
+        text-decoration: none;
+      }
+      .game-card:hover,
+      .game-card:focus {
+        background-color: #542fbb;
+        transform: translateY(-4px);
+        outline: none;
+        border-color: #a584ff;
+        box-shadow: 4px 4px 0 #a584ff, 0 0 12px rgba(123, 94, 255, 0.7);
+      }
+      .game-card:focus {
+        outline: 2px solid #d1c8ff;
+        outline-offset: 2px;
+      }
+      .tetris-flex {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 40px;
+        margin: 0 auto;
+        max-width: 900px;
+      }
+
+      .container {
+        flex: 1 1 350px;
+        max-width: 400px;
+      }
+
+      .tetris-guide {
+        flex: 1 1 220px;
+        max-width: 320px;
+        background: rgba(44, 31, 86, 0.7);
+        border: 2px solid #7c3aed;
+        border-radius: 8px;
+        padding: 24px 18px;
+        margin-top: 0;
+        color: #ffe7ff;
+        font-size: 0.95rem;
+        box-shadow: 2px 2px 0 #5a37bb;
+        text-align: left;
+        align-self: flex-start;
+        height: fit-content;
+      }
+      @media (max-width: 900px) {
+        .tetris-flex {
+          flex-direction: column;
+          align-items: center;
+          gap: 18px;
+        }
+        .tetris-guide,
+        .container {
+          max-width: 100%;
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header
+      class="pixel-raised"
+      role="banner"
+      aria-label="ResWorld Site Header"
+    >
+      <div class="header-container">
+        <a
+          href="D:\Save My Document Files\Visual Studio Code Documents\ĐỒ ÁN CƠ SỞ CNTT K22\RESWORLD\src\HomePage (Click HTML file to View)\ResWorldDemo3.html"
+          class="logo-group"
+          aria-label="ResWorld Home"
+        >
+          <img
+            class="logo-icon"
+            src="D:\Save My Document Files\Visual Studio Code Documents\ĐỒ ÁN CƠ SỞ CNTT K22\RESWORLD\src\Image\ResWorldLOGO.png"
+            alt="ResWorld logo pixel art"
+          />
+          <span class="logo-text">ResWorld</span>
+        </a>
+        <nav class="nav-menu" role="navigation" aria-label="Primary Navigation">
+          <a href="ResWorldDemo3.html#game" tabindex="0">Game</a>
+          <a href="ResWorldDemo3.html#community" tabindex="0">Community</a>
+          <a href="ResWorldDemo3.html#about" tabindex="0">About</a>
+          <a href="ResWorldDemo3.html#signin" tabindex="0">Sign In</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="tetris-section" style="position: relative">
+        <h1>Tetris</h1>
+        <div class="tetris-flex">
+          <!-- Game container bên trái -->
+          <div class="container" style="margin: 0">
+            <canvas id="board"></canvas>
+            <div class="sidebar">
+              <div>
+                <h2
+                  style="
+                    font-size: 1.1rem;
+                    color: #ffe7ff;
+                    text-shadow: 0 2px 8px #7c3aed;
+                  "
+                >
+                  Tetris
+                </h2>
+                <p>Score: <span id="score">0</span></p>
+                <p>Level: <span id="level">1</span></p>
+              </div>
+            </div>
+            <button id="start-button">Start</button>
+            <button id="pause-button">Pause</button>
+          </div>
+          <!-- Hướng dẫn chơi bên phải -->
+          <div class="tetris-guide">
+            <p>
+              Enjoy the classic Tetris experience in pixel art style!<br />
+              Use <b>Arrow keys</b> to move/rotate,<br />
+              <b>Space</b> to start/restart,<br />
+              <b>Enter</b> to pause.
+            </p>
+          </div>
+        </div>
+        <!-- Floating pixel shapes -->
+        <div class="floating-pixel one" aria-hidden="true"></div>
+        <div class="floating-pixel two" aria-hidden="true"></div>
+        <div class="floating-pixel three" aria-hidden="true"></div>
+      </section>
+
+      <section
+        id="game"
+        tabindex="-1"
+        aria-label="Available Games"
+        class="pixel-raised"
+      >
+        <h2>Games</h2>
+        <div id="game-list" role="list" aria-label="List of Games">
+          <a
+            href="D:\Save My Document Files\Visual Studio Code Documents\ĐỒ ÁN CƠ SỞ CNTT K22\RESWORLD\src\Game (Click HTML file to View)\Tetris (Click HTML file to View)\tetris.html"
+            class="game-card"
+            role="listitem"
+            tabindex="0"
+            aria-label="Play Tetris game"
+            >Tetris</a
+          >
+          <a
+            href="pacman.html"
+            class="game-card"
+            role="listitem"
+            tabindex="0"
+            aria-label="Play PacMan game"
+            >PacMan</a
+          >
+          <a
+            href="trex-runner.html"
+            class="game-card"
+            role="listitem"
+            tabindex="0"
+            aria-label="Play T-Rex Runner game"
+            >T-Rex Runner</a
+          >
+          <a
+            href="snake.html"
+            class="game-card"
+            role="listitem"
+            tabindex="0"
+            aria-label="Play Snake game"
+            >Snake</a
+          >
+          <a
+            href="pong.html"
+            class="game-card"
+            role="listitem"
+            tabindex="0"
+            aria-label="Play Pong game"
+            >Pong</a
+          >
+        </div>
+      </section>
+      <!-- Popup Pause -->
+      <div id="pause-popup" class="pause-popup">
+        <div class="pause-popup-content">
+          <p>Do you want to continue the game?</p>
+          <button id="resume-btn">Yes</button>
+          <button id="restart-btn">Restart</button>
+        </div>
+      </div>
+      <!-- Popup Game Over -->
+      <div id="gameover-popup" class="pause-popup">
+        <div class="pause-popup-content">
+          <p>Game Over!</p>
+          <button id="gameover-restart-btn">Restart</button>
+        </div>
+      </div>
+    </main>
+    <footer class="pixel-raised" role="contentinfo">
+      <div class="footer-container">
+        &copy; 2024 ResWorld - Pixel Art Gaming Hub | All rights reserved
+      </div>
+    </footer>
+    <script src="tetris.js"></script>
+  </body>
+</html>
